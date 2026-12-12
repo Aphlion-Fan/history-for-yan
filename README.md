@@ -16,4 +16,4 @@
 
 ## 数据检查
 
-在 `features/jiangshan-map/` 下运行 `node scripts/build_atlas.js --check` 核对源数据和生成文件。上游完整测试假定存在郡州府数据，其中黄州高亮断言不适用于此版本。
+在 `features/jiangshan-map/` 下运行 `node scripts/build_atlas.js --check` 核对源数据和生成文件。上游快速测试中，核心数据和地图时间轴通过。另有三个测试组在依赖郡州府的用例处失败，分别涉及黄州边界高亮、齐郡搜索结果合并和荆州历史归属。查询时请留意「邻近古城」只表示距离，不能据此判断行政归属。
