@@ -4,15 +4,25 @@
 
 另一个入口是[中国历史地图](features/jiangshan-map/)。沿时间轴观察各朝疆域变化，搜索人物与古地名，或用「舆图小试」复习。
 
-## 在本地打开地图
+## 在本地打开平台
 
 在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，然后打开 [千古星河](http://127.0.0.1:8000/features/star-river/) 、[地图首页](http://127.0.0.1:8000/features/jiangshan-map/) 或 [公元 755 年](http://127.0.0.1:8000/features/jiangshan-map/?year=755)。无需安装前端依赖。
 
 ## 千古星河
 
-首版包含汉初三杰、盛唐诗友、眉山三苏共九人。[stories.js](features/star-river/stories.js) 存放人物故事、关系、题目及延伸阅读。立绘与星空均为 AI 生成的艺术想象。标题和姓名采用 [马善政毛笔楷书](https://github.com/googlefonts/mashanzheng) 字形子集，遵循 [SIL OFL 1.1](features/star-river/assets/OFL.txt)。古琴曲《流水》复用地图模块内的公有领域录音。
+三卷共收录 27 位人物。顶部切换分卷，下方选择星座。搜索和星座图鉴可跨卷使用。旧版点亮记录按人物 ID 保留。
 
-页面通过相对路径访问地图。萧何、苏洵、苏辙链接到相应年份，其余六人直接查看个人足迹。从地图的“更多”菜单可返回千古星河。两个模块需放在同一静态站点的 features 目录中。
+| 分卷 | 星座一 | 星座二 | 星座三 |
+| --- | --- | --- | --- |
+| 秦汉三国 | 秦朝一统 | 汉初三杰 | 三国风云 |
+| 唐宋风华 | 武周宫廷 | 盛唐诗友 | 眉山三苏 |
+| 元明清 | 元代修历 | 万历新政 | 戊戌变法 |
+
+[stories.js](features/star-river/stories.js) 存放人物故事、关系、题目及延伸阅读。立绘与星空均为 AI 生成的艺术想象。标题和姓名采用 [马善政毛笔楷书](https://github.com/googlefonts/mashanzheng) 字形子集，遵循 [SIL OFL 1.1](features/star-river/assets/OFL.txt)。古琴曲《流水》复用地图模块内的公有领域录音。
+
+页面通过相对路径访问地图。13 位人物可直接查看个人足迹，其余 14 位链接到故事相关年份。通过地图的“更多”菜单或嵌入模式顶部的“← 千古星河”返回。两个模块需放在同一静态站点的 features 目录中。
+
+在仓库根目录运行 `node features/star-river/validate.cjs` 可检查分卷结构、人物标识、立绘文件、题目选项和地图人物匹配。
 
 ## 地图来源与修改
 

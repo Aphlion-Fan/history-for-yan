@@ -6,16 +6,17 @@
 <meta name="theme-color" content="#071628">
 <title>千古星河 · 历史人物</title>
 <link rel="preload" href="assets/sky.webp" as="image">
-<link rel="preload" href="assets/brush.ttf" as="font" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="stories.js"></script>
-<script defer src="app.js?v=20261212-embed"></script>
+<link rel="preload" href="assets/brush.ttf?v=3vol" as="font" crossorigin>
+<link rel="stylesheet" href="style.css?v=3vol">
+<script defer src="stories.js?v=3vol"></script>
+<script defer src="app.js?v=3vol"></script>
 </head>
 <body>
 <div class="sky"></div>
 <div class="dust" aria-hidden="true"></div>
 <header>
   <h1><span id="logo"></span>千古星河<small>人物</small></h1>
+  <div id="volumes" role="group" aria-label="历史分卷"></div>
   <nav aria-label="探索工具">
     <button aria-label="搜索人物" id="find" data-i="search"><span>搜索人物</span><kbd>/</kbd></button>
     <a data-i="map" href="../jiangshan-map/" title="历史地图" aria-label="历史地图"><span>历史地图</span></a>

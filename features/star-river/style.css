@@ -1,6 +1,6 @@
 @font-face {
   font-family: brush;
-  src: url(assets/brush.ttf);
+  src: url(assets/brush.ttf?v=3vol);
 }
 :root {
   --gold: #f4d6a0;
@@ -263,8 +263,7 @@ polyline {
 .node.lead {
   --d: clamp(94px, min(10.7vw, 17.5vh), 222px);
 }
-.node[data-person='2'],
-.node[data-person='6'] {
+.node.major {
   width: calc(var(--d) * 1.13);
 }
 .rim,
@@ -295,7 +294,7 @@ polyline {
     inset 0 0 0 1px #e8c98db3,
     inset 0 -7px 13px #010d2266;
 }
-.f3 {
+.f-libai {
   background-position: 50% 12%;
 }
 .rim:before,
@@ -901,8 +900,7 @@ p,
   }
   .node,
   .node.lead,
-  .node[data-person='2'],
-  .node[data-person='6'] {
+  .node.major {
     --d: min(17vw, 9.8vh);
     width: var(--d);
   }
@@ -1077,10 +1075,10 @@ body {
   overflow-x: clip;
 }
 @media (min-width: 721px) and (max-width: 850px) {
-  .node[data-person='8'] .hint {
+  .node.east .hint {
     margin-left: -15px;
   }
-  .node[data-person='1'] .hint {
+  .node.west .hint {
     margin-left: 15px;
   }
 }
@@ -1096,7 +1094,7 @@ body {
   .focused .node:not(.lead) {
     max-width: 71px;
   }
-  .edge:not([data-link='1']) {
+  .edge.slope {
     margin-top: 11px;
   }
   .edge {
@@ -1126,4 +1124,146 @@ body {
     font-size: 12px;
     margin: 0 0 5px;
   }
+}
+
+/* Three volumes share the same sky. Keep navigation clear of portrait labels. */
+#volumes {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.2vw, 42px);
+  color: #bccbd5;
+  font-size: clamp(15px, 1.25vw, 23px);
+}
+#volumes button {
+  position: relative;
+  white-space: nowrap;
+  height: 44px;
+  letter-spacing: 0.09em;
+  text-shadow: 0 2px 6px #021123;
+}
+#volumes [aria-pressed='true'] {
+  color: #ffe1a8;
+  font-weight: 700;
+}
+#volumes [aria-pressed='true']:before,
+#volumes [aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #ffe1a8, transparent);
+  width: 134%;
+  height: 1px;
+}
+#volumes [aria-pressed='true']:after {
+  width: 6px;
+  height: 6px;
+  bottom: -2.5px;
+  background: #ffe4af;
+  transform: translateX(-50%) rotate(45deg);
+  box-shadow: 0 0 8px #e4b24b;
+}
+.volume-title {
+  font:
+    25px brush,
+    var(--serif);
+  text-align: center;
+  color: var(--gold);
+  margin: 24px auto 10px;
+}
+.volume-title:before,
+.volume-title:after {
+  content: '✦';
+  font: 12px serif;
+  color: #c9a96a;
+  vertical-align: middle;
+  margin: 0 15px;
+}
+.set div button {
+  font-size: clamp(13px, 3.6vw, 16px);
+  gap: 4px;
+}
+.long-name .label {
+  letter-spacing: 0.02em;
+}
+@media (max-width: 1150px) {
+  #find {
+    min-width: auto;
+    width: 42px;
+    padding: 0;
+  }
+  #find span,
+  kbd,
+  nav a span {
+    display: none;
+  }
+}
+@media (max-width: 930px) {
+  header {
+    height: 125px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+  }
+  #volumes {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 8vw;
+  }
+  .node .label {
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 720px) {
+
+  header {
+    height: 114px;
+  }
+  #volumes {
+    font-size: 14px;
+  }
+  #volumes button {
+    height: 38px;
+  }
+  .long-name .label {
+    font-size: clamp(16px, 4.6vw, 22px);
+    padding: 2px 0.15em;
+    letter-spacing: 0;
+    gap: 3px;
+  }
+  .lit.long-name .label .icon {
+    left: 99%;
+    top: 0;
+  }
+  .portrait h2 {
+    font-size: clamp(26px, 8vw, 38px);
+  }
+  .duo button {
+    font-size: 22px;
+  }
+  .duo {
+    gap: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .set div button .icon {
+    width: 12px;
+  }
+}
+@media(min-width:721px) and (max-width:930px){
+  #chart:not(.focused) .node .label{font-size:19px;padding-inline:2px;gap:3px}
+  #chart:not(.focused) .node.long-name .label{font-size:17px}
+  #chart:not(.focused) .node:not(.lead){--d: min(8.4vw,12vh)}
+}
+@media(max-width:355px){
+  h1{font-size:22px}
+  header{padding-inline:3vw}
+  #album{padding:0 4px}
+}
+@media(max-width:720px) and (max-height:700px){
+ header{height:98px;padding-top:4px}
+ footer{height:103px}
+ .focused .edge.slope{margin-top:13px}
+ .focused .label{font-size:17px}
 }

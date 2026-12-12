@@ -20,6 +20,7 @@ const paths = {
   close: '<path d="M5 5l14 14M19 5 5 19"/>',
   star: '<path d="M12 1Q13 11 23 12 13 13 12 23 11 13 1 12 11 11 12 1Z" fill="currentColor"/>',
   all: '<path d="M3 16Q7 16 10 8l8 5 3-8M6 5l2 2m4 8 2 5"/><g fill="currentColor"><circle cx="10" cy="8" r="2"/><circle cx="18" cy="13" r="1.5"/><circle cx="3" cy="16" r="1.4"/><circle cx="21" cy="5" r="1.5"/><circle cx="14" cy="20" r="1"/></g>',
+  palace: '<path d="M12 2v3M2 10q6 0 10-5 4 5 10 5l-2 2H4zM6 12v7m4-7v7m4-7v7m4-7v7M3 19h18M1 22h22"/>',
   hill: '<path d="M2 20 9 6l4 9 3-5 6 10H2Zm4-8 3 1 2-2M14 5h7M18 3v4"/>',
   quill: '<path d="M3 22Q8 14 17 7M6 17Q6 5 22 2l-2 7-5 2 3 .5-4 4-8 1.5Z"/>',
   dice: '<g transform="rotate(30 12 12)"><rect x="4" y="4" width="16" height="16" rx="3"/><g fill="currentColor"><circle cx="8" cy="8" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="16" cy="16" r="1"/></g></g>',
@@ -48,6 +49,20 @@ let lit = new Set(),
 try {
   lit = new Set(JSON.parse(localStorage.getItem(key))?.filter((id) => people.some((p) => p.id === id)));
 } catch {}
+const volumeKey = key + '.volume';
+let volume = 0;
+try {
+  const old = Number(sessionStorage.getItem(volumeKey));
+  if (Number.isInteger(old) && volumes[old]) volume = old;
+} catch {}
+function changeVolume(v, g = -1) {
+  volume = v;
+  active = g;
+  try {
+    sessionStorage.setItem(volumeKey, String(v));
+  } catch {}
+  render();
+}
 const groupOf = (i) => Math.floor(i / 3);
 const count = (g) => people.filter((p, i) => groupOf(i) === g && lit.has(p.id)).length;
 const glowing = (i) => lit.has(people[i].id);
@@ -72,8 +87,8 @@ function light(i) {
 }
 function face(i) {
   return (
-    '<span class="face f' +
-    i +
+    '<span class="face f-' +
+    people[i].id +
     '" style="background-image:url(assets/' +
     people[i].id +
     '.webp)"></span>'
@@ -189,6 +204,7 @@ function sparkle(x, y, big = false) {
 }
 function render() {
   const focused = active >= 0;
+  const first = volume * 3;
   const pos = media.matches ? mobile : desktop;
   let lines = '',
     nodes = '';
@@ -198,7 +214,8 @@ function render() {
       path.forEach(([x, y], k) => (nodes += sparkle(x, y, k % 3 === 1)));
     });
   groups.forEach((group, g) => {
-    if (focused && active !== g) return;
+    const slot = g - first;
+    if (slot < 0 || slot >= 3 || (focused && active !== g)) return;
     const pts = focused
       ? media.matches
         ? [
@@ -211,7 +228,11 @@ function render() {
             [25, 68],
             [75, 68],
           ]
-      : pos.slice(g * 3, g * 3 + 3);
+      : pos.slice(slot * 3, slot * 3 + 3);
+    // The most recognisable portrait sits at the highest point of each triangle.
+    const peak = focused ? 0 : [2, 0, 0][slot];
+    const lead = people.slice(g * 3, g * 3 + 3).findIndex((p) => p.id === group.featured);
+    [pts[peak], pts[lead]] = [pts[lead], pts[peak]];
     pairs.forEach(([a, b], k) => {
       const p = pts[a],
         q = pts[b],
@@ -240,7 +261,7 @@ function render() {
       } else nodes += sparkle(...mid, true);
       if (focused)
         nodes +=
-          '<button class="edge" data-link="' +
+          '<button class="edge ' + (p[1] !== q[1] ? 'slope' : '') + '" data-link="' +
           k +
           '" style="left:' +
           x +
@@ -257,7 +278,9 @@ function render() {
       nodes +=
         '<button class="node ' +
         (on ? 'lit ' : '') +
-        (i === 3 || (focused && j === 0) ? 'lead ' : '') +
+        (j === lead ? (focused || slot === 1 ? 'lead ' : 'major ') : '') +
+        (p.name.length > 2 ? 'long-name ' : '') +
+        (x < 15 ? 'west ' : x > 85 ? 'east ' : '') +
         '" data-person="' +
         i +
         '" style="left:' +
@@ -270,7 +293,7 @@ function render() {
         '"><span class="rim">' +
         face(i) +
         '<i></i></span><span class="label"><em class="era e' +
-        g +
+        slot +
         '">' +
         group.era +
         '</em>' +
@@ -294,13 +317,19 @@ function render() {
     : '';
   $('#progress').innerHTML =
     icon('star') + '已点亮 <strong>' + lit.size + '</strong> / ' + people.length;
-  $('#filters').innerHTML = [{ title: '全部星辰', icon: 'all' }, ...groups]
+  $('#volumes').innerHTML = volumes
+    .map(
+      (label, v) =>
+        '<button data-volume="' + v + '" aria-pressed="' + (v === volume) + '">' + label + '</button>',
+    )
+    .join('');
+  $('#filters').innerHTML = [{ title: '本卷全览', icon: 'all' }, ...groups.slice(first, first + 3)]
     .map(
       ({ title, icon: k }, i) =>
         '<button data-filter="' +
-        (i - 1) +
+        (i ? first + i - 1 : -1) +
         '" aria-pressed="' +
-        (active === i - 1) +
+        (active === (i ? first + i - 1 : -1)) +
         '">' +
         icon(k) +
         title +
@@ -466,6 +495,7 @@ function album() {
       groups
         .map(
           (group, g) =>
+            (g % 3 === 0 ? '<h3 class="volume-title">' + volumes[g / 3] + '</h3>' : '') +
             '<section class="set ' +
             (count(g) === 3 ? 'done' : '') +
             '"><button data-filter="' +
@@ -511,7 +541,16 @@ function search() {
       people
         .map((p, i) => {
           const g = groups[groupOf(i)];
-          return [p.name, p.alias, p.role, g.title, g.era, p.id]
+          return [
+            p.name,
+            p.alias,
+            p.role,
+            g.title,
+            g.era,
+            p.id,
+            g.id === 'court' ? '武周' : '',
+            g.id === 'three' ? '东汉' : '',
+          ]
             .join(' ')
             .includes(q.value.toLowerCase().trim())
             ? row(i, g.era + ' · ' + p.role, p.life)
@@ -527,10 +566,13 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   const d = b.dataset;
   if ('person' in d) profile(+d.person);
-  else if ('filter' in d) {
+  else if ('volume' in d) {
+    changeVolume(+d.volume);
+    $('#volumes [aria-pressed=true]').focus({ preventScroll: true });
+  } else if ('filter' in d) {
     panel.close();
-    active = +d.filter;
-    render();
+    const g = +d.filter;
+    changeVolume(g < 0 ? volume : Math.floor(g / 3), g);
     $('#filters [aria-pressed=true]').focus({ preventScroll: true });
   } else if ('link' in d) relationship(+(d.group ?? active), +d.link);
   else if ('tab' in d) profile(current, +d.tab);
@@ -539,7 +581,9 @@ document.addEventListener('click', (e) => {
   else if (b.id === 'close') panel.close();
   else if (b.id === 'find') search();
   else if (b.id === 'random') {
-    let pool = people.map((_, i) => i).filter((i) => active === -1 || groupOf(i) === active);
+    let pool = people
+      .map((_, i) => i)
+      .filter((i) => (active === -1 ? Math.floor(groupOf(i) / 3) === volume : groupOf(i) === active));
     if (pool.some((i) => !glowing(i))) pool = pool.filter((i) => !glowing(i));
     profile(pool[Math.floor(Math.random() * pool.length)]);
   }
