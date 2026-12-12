@@ -813,6 +813,14 @@
   <link data-font-href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%20%26%27CDEFHJKMNPQRSTWYabcdefghilmnoprstuvxy%E4%B8%89%E4%B8%9C%E4%B8%AD%E4%BA%94%E4%BA%BA%E4%BB%A3%E5%85%83%E5%85%AD%E5%85%B1%E5%8C%97%E5%8D%81%E5%8D%8E%E5%8D%97%E5%92%8C%E5%94%90%E5%9B%BD%E5%AE%8B%E5%B1%B1%E5%BA%8F%E6%88%98%E6%97%B6%E6%98%8E%E6%99%8B%E6%9C%9D%E6%B0%91%E6%B1%89%E6%B1%9F%E6%B8%85%E7%A7%A6%E8%A5%BF%E9%9A%8B&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- Analytics: anonymous click counter (workers/stats); external beacons load post-paint so unreachable hosts never stall DOMContentLoaded -->
   <script defer src="js/atlas_track.js?v=82292c53"></script>
+  <style>
+    #stars-back { right: 190px; text-decoration: none; }
+    .from-star-river #embed-badge { max-width: calc(100% - 318px); }
+    @media (max-width: 520px) {
+      #stars-back { right: 58px; }
+      .from-star-river #embed-badge { max-width: calc(100% - 166px); }
+    }
+  </style>
 </head>
 <body>
   <div id="atlas-shell">
@@ -992,6 +1000,20 @@
 
     <main id="workspace-body">
       <div id="viewport-frame">
+        <!-- history-for-yan · 2026-12-12 嵌入模式隐藏导航栏，保留返回人物页的入口。 -->
+        <script>
+          (function () {
+            const query = new URLSearchParams(location.search);
+            if (query.get('embed') !== '1' || query.get('via') !== 'star-river') return;
+            const link = document.createElement('a');
+            link.id = 'stars-back';
+            link.className = 'embed-chip';
+            link.href = '../star-river/';
+            link.textContent = '← 千古星河';
+            document.documentElement.classList.add('from-star-river');
+            document.getElementById('viewport-frame').appendChild(link);
+          })();
+        </script>
         <div id="svg-stage-wrap">
           <svg id="atlas-svg" class="terrain-active" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="中国历史地图">
             <defs>

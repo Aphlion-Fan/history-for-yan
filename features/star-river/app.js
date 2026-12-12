@@ -1,4 +1,16 @@
 const $ = (s) => document.querySelector(s);
+// Keep full controls in a standalone tab and use the atlas's documented iframe mode in previews.
+function mapUrl(params = {}) {
+  const url = new URL('../jiangshan-map/', location.href);
+  url.search = new URLSearchParams(params);
+  if (window.self !== window.top) {
+    url.searchParams.set('embed', '1');
+    url.searchParams.set('via', 'star-river');
+  }
+  return url.href;
+}
+$('nav a[data-i="map"]').href = mapUrl();
+
 const paths = {
   search: '<circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/>',
   map: '<path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/>',
@@ -337,8 +349,8 @@ function profile(i, tab = 0) {
       p.scenes
         .map(([when, text]) => '<section><b>' + when + '</b><p>' + text + '</p></section>')
         .join('') +
-      '<a class="maplink" href="../jiangshan-map/?' +
-      (p.eraOnly ? 'year=' + p.year : 'person=' + p.id) +
+      '<a class="maplink" href="' +
+      mapUrl(p.eraOnly ? { year: p.year } : { person: p.id }) +
       '">' +
       icon('map') +
       (p.eraOnly
