@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071628">
+<title>千古星河 · 历史人物</title>
+<link rel="preload" href="assets/sky.webp" as="image">
+<link rel="preload" href="assets/brush.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="stories.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="sky"></div>
+<div class="dust" aria-hidden="true"></div>
+<header>
+  <h1><span id="logo"></span>千古星河<small>人物</small></h1>
+  <nav aria-label="探索工具">
+    <button aria-label="搜索人物" id="find" data-i="search"><span>搜索人物</span><kbd>/</kbd></button>
+    <a data-i="map" href="../jiangshan-map/" title="历史地图" aria-label="历史地图"><span>历史地图</span></a>
+    <button id="music" data-i="music" aria-label="播放古琴曲" title="播放古琴曲" aria-pressed="false"></button>
+    <button id="album" data-i="book">星座图鉴</button>
+  </nav>
+</header>
+<main aria-label="人物星图">
+  <div id="chart"></div>
+  <div id="intro"></div>
+</main>
+<footer>
+ <button id="progress"></button>
+ <div id="filters" role="group" aria-label="选择星座"></div>
+ <button id="random" data-i="dice">偶遇一人</button>
+</footer>
+<audio loop preload="none" src="../jiangshan-map/assets/audio/liu_shui.mp3"></audio>
+<dialog id="panel" aria-label="星河详情"><button id="close" aria-label="关闭" data-i="close"></button><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

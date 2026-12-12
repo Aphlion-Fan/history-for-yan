@@ -1,12 +1,20 @@
 # 给弟弟的历史学习平台
 
-第一个功能是[中国历史地图](features/jiangshan-map/)。沿时间轴观察各朝疆域变化，搜索人物与古地名，或用「舆图小试」复习。
+从[千古星河](features/star-river/)认识历史人物。点选立绘读生平，选择星座可查看人物之间的故事。答对每位人物的小题点亮星辰，点亮一组即可集齐星座。进度存储在当前浏览器的 localStorage 中，清除站点数据会清空进度。
+
+另一个入口是[中国历史地图](features/jiangshan-map/)。沿时间轴观察各朝疆域变化，搜索人物与古地名，或用「舆图小试」复习。
 
 ## 在本地打开地图
 
-在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，然后打开 [地图首页](http://127.0.0.1:8000/features/jiangshan-map/) 或 [公元 755 年](http://127.0.0.1:8000/features/jiangshan-map/?year=755)。无需安装前端依赖。
+在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，然后打开 [千古星河](http://127.0.0.1:8000/features/star-river/) 、[地图首页](http://127.0.0.1:8000/features/jiangshan-map/) 或 [公元 755 年](http://127.0.0.1:8000/features/jiangshan-map/?year=755)。无需安装前端依赖。
 
-## 来源与修改
+## 千古星河
+
+首版包含汉初三杰、盛唐诗友、眉山三苏共九人。[stories.js](features/star-river/stories.js) 存放人物故事、关系、题目及延伸阅读。立绘与星空均为 AI 生成的艺术想象。标题和姓名采用 [马善政毛笔楷书](https://github.com/googlefonts/mashanzheng) 字形子集，遵循 [SIL OFL 1.1](features/star-river/assets/OFL.txt)。古琴曲《流水》复用地图模块内的公有领域录音。
+
+页面通过相对路径访问地图。萧何、苏洵、苏辙链接到相应年份，其余六人直接查看个人足迹。从地图的“更多”菜单可返回千古星河。两个模块需放在同一静态站点的 features 目录中。
+
+## 地图来源与修改
 
 这是基于 [江山时序 Jiangshan Atlas](https://github.com/DeanChensj/jiangshan-map) 的非官方教育衍生项目。[原作者官网](https://deanchen.me/jiangshan-map/) · [上游版本 f341db2](https://github.com/DeanChensj/jiangshan-map/tree/f341db2a821b16b02c28665a3b1b9c9bda09c9ce)
 
